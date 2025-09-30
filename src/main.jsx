@@ -1,17 +1,18 @@
-import { createRoot } from "react-dom/client";
-import "./index.css";
-import App from "./App.jsx";
-import Layout from "./layout/Layout";
+import { createRoot } from "react-dom/client"
+import "./index.css"
+import App from "./App.jsx"
+import { BrowserRouter } from "react-router-dom"
+import { AuthProvider } from "./auth/AuthContext"
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 
-import { AuthProvider } from "./auth/AuthContext";
-import { PageProvider } from "./layout/PageContext";
+const qc = new QueryClient()
 
 createRoot(document.getElementById("root")).render(
   <AuthProvider>
-    <PageProvider>
-      <Layout>
+    <QueryClientProvider client={qc}>
+      <BrowserRouter>
         <App />
-      </Layout>
-    </PageProvider>
-  </AuthProvider>,
-);
+      </BrowserRouter>
+    </QueryClientProvider>
+  </AuthProvider>
+)
